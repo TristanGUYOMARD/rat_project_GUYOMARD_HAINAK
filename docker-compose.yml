@@ -1,0 +1,10 @@
+services:
+  server:
+    build: .
+    ports:
+      - "4444:4444"
+    volumes:
+      - ./certs:/app/certs
+      - ./output:/app/output
+    stdin_open: true
+    tty: true

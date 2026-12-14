@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "rat"
+version = "1.0.0"
+description = "Remote Administration Tool"
+authors = ["Tristan Guyomard", "Corentin Hainak"]
+readme = "README.md"
+packages = [{include = "rat"}]
+
+[tool.poetry.scripts]
+rat-server = "rat.server:main"
+rat-client = "rat.client.agent:main"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+cryptography = "^44.0.0"
+pynput = "^1.7.7"
+mss = "^9.0.2"
+opencv-python-headless = "^4.10.0"
+sounddevice = "^0.5.1"
+numpy = "^2.1.0"
+Pillow = "^11.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+pytest-cov = "^6.0.0"
+ruff = "^0.8.0"
+pre-commit = "^4.0.0"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
